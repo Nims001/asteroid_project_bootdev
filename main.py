@@ -43,6 +43,13 @@ def main():
                     log_event("player_hit")
                     print("Game over!")
                     sys.exit()
+            for s in shots:
+                if s.collides_with(a):
+                    log_event("asteroid_shot")
+                    s.kill()
+                    a.split(dt)
+
+                    #kill method is built in feature of pygame sprites, it removes the killed object (not just that one instance of the class) from all it's groups so that the engine stops updating and drawing it 
         for d in drawable:
             d.draw(screen)
         pygame.display.flip()
